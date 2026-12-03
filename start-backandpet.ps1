@@ -56,7 +56,8 @@ if (-not $backendAlreadyRunning) {
     # 개발용 기본값이며 실제 배포에서는 안전한 비밀값으로 교체해야 합니다.
     if (-not $env:JWT_SECRET) { $env:JWT_SECRET = 'backandpet-local-jwt-secret-key-2026-123456' }
     if (-not $env:AES_SECRET_KEY) { $env:AES_SECRET_KEY = 'backandpet-local-aes-secret-12345' }
-    if (-not $env:GEMINI_API_KEY) { $env:GEMINI_API_KEY = 'not-used-yet' }
+    if (-not $env:OPENAI_API_KEY) { $env:OPENAI_API_KEY = 'local-placeholder' }
+    if (-not $env:OPENAI_MODEL) { $env:OPENAI_MODEL = 'gpt-4o-mini' }
     if (-not $env:GITHUB_CLIENT_ID) { $env:GITHUB_CLIENT_ID = 'not-used-yet' }
     if (-not $env:GITHUB_CLIENT_SECRET) { $env:GITHUB_CLIENT_SECRET = 'not-used-yet' }
     $env:GRADLE_USER_HOME = Join-Path $workspaceRoot '.gradle-cache'

@@ -55,8 +55,8 @@ dependencies {
 	implementation 'net.javacrumbs.shedlock:shedlock-spring:6.2.0'
 	implementation 'net.javacrumbs.shedlock:shedlock-provider-redis-spring:6.2.0'
 
-	// 4. AI (Spring AI - Google Gemini)
-	implementation 'org.springframework.ai:spring-ai-starter-model-google-genai'
+	// 4. AI (Spring AI - OpenAI GPT)
+	implementation 'org.springframework.ai:spring-ai-starter-model-openai'
 
 	// 5. Resilience4j (Retry / CircuitBreaker) & Bucket4j (Rate Limiting)
 	implementation 'io.github.resilience4j:resilience4j-spring-boot3:2.2.0'

@@ -131,7 +131,7 @@ GET /api/calendar?year=2026&month=12
 ## 4. 실행 및 확인
 
 1. 프로젝트 폴더에서 `docker compose up -d`로 MySQL과 Redis를 실행합니다.
-2. 환경 변수 `JWT_SECRET`, `AES_SECRET_KEY`, `GEMINI_API_KEY`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`을 설정합니다.
+2. 환경 변수 `JWT_SECRET`, `AES_SECRET_KEY`, `OPENAI_API_KEY`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`을 설정합니다.
 3. Windows에서는 `gradlew.bat bootRun`을 실행합니다.
 4. `http://localhost:8080/swagger-ui/index.html`에서 회원가입 → 로그인 순으로 호출합니다.
 5. Swagger 오른쪽 위 `Authorize`에 Access Token을 입력한 뒤 위 API를 순서대로 확인합니다.

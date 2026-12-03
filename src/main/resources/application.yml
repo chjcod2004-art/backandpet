@@ -30,19 +30,21 @@ spring:
       port: 6379
 
   ai:
-    google:
-      genai:
-        api-key: ${GEMINI_API_KEY}
-        chat:
-          options:
-            model: gemini-2.5-flash
-            max-output-tokens: 1024
-            temperature: 0.7
+    model:
+      chat: openai
+    openai:
+      # 키는 소스에 저장하지 않고 OPENAI_API_KEY 환경 변수로만 전달합니다.
+      api-key: ${OPENAI_API_KEY:local-placeholder}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+          max-tokens: 1024
+          temperature: 0.7
 
 resilience4j:
   retry:
     instances:
-      geminiApi:
+      openAiApi:
         maxAttempts: 2
         waitDuration: 500ms
       githubApi:
@@ -50,7 +52,7 @@ resilience4j:
         waitDuration: 500ms
   circuitbreaker:
     instances:
-      geminiApi:
+      openAiApi:
         slidingWindowSize: 10
         failureRateThreshold: 50
         waitDurationInOpenState: 30s
