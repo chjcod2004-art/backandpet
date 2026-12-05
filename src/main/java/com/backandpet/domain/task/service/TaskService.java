@@ -52,6 +52,8 @@ public class TaskService {
     public TaskResponse update(Long userId, Long taskId, TaskUpdateRequest request) {
         Task task = getOwnedTask(userId, taskId);
         task.update(request.getTitle().trim(), request.getTag(), request.getDueDate());
+        // DB가 갱신한 낙관적 락 버전을 응답에 담습니다.
+        taskRepository.flush();
         return TaskResponse.from(task);
     }
 
@@ -59,6 +61,7 @@ public class TaskService {
     public TaskResponse changeCompletion(Long userId, Long taskId, TaskCompletionRequest request) {
         Task task = getOwnedTask(userId, taskId);
         task.changeCompletion(request.getCompleted());
+        taskRepository.flush();
         return TaskResponse.from(task);
     }
 

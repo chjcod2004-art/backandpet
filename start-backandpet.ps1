@@ -39,14 +39,16 @@ function Get-ListeningProcessId {
 if (-not $SkipDocker) {
     Write-Host '[1/4] MySQL과 Redis를 준비합니다...'
     $existingNames = @(docker ps -a --format '{{.Names}}')
-    if ($existingNames -contains 'backandpet-mysql') {
-        docker start backandpet-mysql | Out-Null
-    }
-    if ($existingNames -contains 'backandpet-redis') {
-        docker start backandpet-redis | Out-Null
-    }
-    if (($existingNames -notcontains 'backandpet-mysql') -or ($existingNames -notcontains 'backandpet-redis')) {
-        docker compose -f (Join-Path $backendRoot 'docker-compose.yml') up -d
+    if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop을 시작한 뒤 다시 실행해 주세요.' }
+    # 기존 컨테이너는 그대로 사용하고 없는 서비스만 Compose로 생성합니다.
+    foreach ($service in @('mysql', 'redis')) {
+        $container = "backandpet-$service"
+        if ($existingNames -contains $container) {
+            docker start $container | Out-Null
+        } else {
+            docker compose -f (Join-Path $backendRoot 'docker-compose.yml') up -d --no-deps $service
+        }
+        if ($LASTEXITCODE -ne 0) { throw "$container 시작에 실패했습니다." }
     }
 }
 

@@ -2,13 +2,7 @@
 
 ## 가장 간단한 실행 방법
 
-PowerShell에서 아래 작업공간으로 이동합니다.
-
-```powershell
-cd C:\Users\chjco\.codex\.chatgpt-projects\g-p-6b0fab8c43088191a87284d35ecd9b72
-```
-
-백엔드 저장소로 이동합니다.
+두 저장소가 나란히 있는 작업 폴더에서 백엔드 저장소로 이동합니다. 최초 클론 명령은 [README](README.md)를 참고하세요.
 
 ```powershell
 cd .\backandpet-git
@@ -20,7 +14,7 @@ cd .\backandpet-git
 .\start-backandpet.ps1
 ```
 
-Docker가 이미 실행 중이라면:
+MySQL 컨테이너와 Redis 컨테이너가 모두 실행 중이라면:
 
 ```powershell
 .\start-backandpet.ps1 -SkipDocker
@@ -42,10 +36,10 @@ Docker가 이미 실행 중이라면:
 ```text
 작업공간
 ├─ backandpet-git                 # 백엔드 GitHub 저장소
-├─ backandpet-frontend
-│  └─ frontend                    # Electron + React 프론트엔드
 │  ├─ start-backandpet.ps1        # 통합 실행
 │  └─ stop-backandpet.ps1         # 실행한 앱 종료
+├─ backandpet-frontend
+│  └─ frontend                    # Electron + React 프론트엔드
 └─ .backandpet-runtime            # 실행 로그와 PID(실행 시 자동 생성)
 ```
 
