@@ -53,4 +53,8 @@ public class User extends BaseTimeEntity {
     public void changeRole(Role newRole) {
         this.role = newRole;
     }
+
+    public void changeNickname(String nickname) {
+        this.nickname = nickname;
+    }
 }
