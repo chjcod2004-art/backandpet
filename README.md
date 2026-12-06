@@ -32,6 +32,8 @@ cd backandpet-git
 
 ## 요청 하나 따라가기
 
+**메이플 펫 연동은 선택 기능입니다.** 서버를 시작하는 PowerShell에서 `NEXON_OPEN_API_KEY`를 환경 변수로 설정하면, 로그인 사용자가 `GET /api/pets/maple?nickname=...`로 캐릭터 이미지를 조회할 수 있습니다. 서버가 공식 이미지 주소만 반환하므로 키를 프론트에 설정하거나 커밋할 필요가 없습니다.
+
 1. 로그인으로 받은 Access Token을 Swagger의 **Authorize**에 입력합니다.
 2. `POST /api/goals`로 목표를 만들고 `goalId`를 확인합니다.
 3. `POST /api/goals/{goalId}/tasks`로 할 일을 만든 뒤 `PATCH /api/tasks/{taskId}/completion`에 `{"completed":true}`를 보냅니다.
