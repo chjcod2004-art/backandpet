@@ -66,6 +66,16 @@ public class Goal extends BaseTimeEntity {
         this.status = GoalStatus.IN_PROGRESS;
     }
 
+    /** 화면에서 바꿀 수 있는 항목만 고칩니다. 목표 번호와 연장 횟수는 그대로 둡니다. */
+    public void update(String title, GoalCategory category, String githubRepo,
+                       LocalDate startDate, LocalDate endDate) {
+        this.title = title;
+        this.category = category;
+        this.githubRepo = githubRepo;
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
+
     /** 요청받은 일수만큼 종료일을 늘리고 연장 횟수를 기록합니다. */
     public void extend(int days) {
         this.endDate = this.endDate.plusDays(days);

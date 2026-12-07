@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
-/** 새 목표 생성 요청입니다. DEV 목표에서만 githubRepo를 사용할 수 있습니다. */
+/** 목표 생성과 수정에서 같은 입력 규칙을 사용합니다. GitHub 저장소는 개발 목표에서만 입력할 수 있습니다. */
 @Getter
 @NoArgsConstructor
 public class GoalCreateRequest {

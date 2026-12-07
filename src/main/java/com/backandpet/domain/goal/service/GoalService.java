@@ -57,16 +57,39 @@ public class GoalService {
         return GoalResponse.from(getOwnedGoal(userId, goalId));
     }
 
+    /** 본인 목표를 찾아 값을 바꾸면, 작업이 끝날 때 JPA가 변경 사항을 저장합니다. */
+    @Transactional
+    public GoalResponse update(Long userId, Long goalId, GoalCreateRequest request) {
+        Goal goal = getOwnedGoalForUpdate(userId, goalId);
+        validatePeriod(request);
+        validateGithubRepo(request);
+        goal.update(request.getTitle().trim(), request.getCategory(), normalizeGithubRepo(request),
+                request.getStartDate(), request.getEndDate());
+        return GoalResponse.from(goal);
+    }
+
+    /** 목표를 삭제하면 DB의 ON DELETE CASCADE 규칙으로 연결된 할 일도 정리됩니다. */
+    @Transactional
+    public void delete(Long userId, Long goalId) {
+        goalRepository.delete(getOwnedGoalForUpdate(userId, goalId));
+    }
+
     /** 본인 목표인지 확인한 뒤 종료일만 연장합니다. */
     @Transactional
     public GoalResponse extend(Long userId, Long goalId, GoalExtendRequest request) {
-        Goal goal = getOwnedGoal(userId, goalId);
+        Goal goal = getOwnedGoalForUpdate(userId, goalId);
         goal.extend(request.getDays());
         return GoalResponse.from(goal);
     }
 
     public Goal getOwnedGoal(Long userId, Long goalId) {
         return goalRepository.findByIdAndUserId(goalId, userId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.GOAL_NOT_FOUND));
+    }
+
+    // 쓰기 작업은 잠금을 잡고 읽어서 연장 횟수 같은 내부 값이 동시에 바뀌지 않게 합니다.
+    private Goal getOwnedGoalForUpdate(Long userId, Long goalId) {
+        return goalRepository.findForUpdateByIdAndUserId(goalId, userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.GOAL_NOT_FOUND));
     }
 
