@@ -29,13 +29,6 @@ public class LocalDataInitializer implements ApplicationRunner {
                     .build());
         }
 
-        if (!userRepository.existsByLoginId("admin")) {
-            userRepository.save(User.builder()
-                    .loginId("admin")
-                    .password(passwordEncoder.encode("admin1234"))
-                    .nickname("관리자")
-                    .role(Role.ADMIN)
-                    .build());
-        }
+        // 관리자 계정은 AdminAccountInitializer에서 환경변수를 받아 준비해요.
     }
 }

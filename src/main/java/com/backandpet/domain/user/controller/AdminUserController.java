@@ -1,6 +1,8 @@
 package com.backandpet.domain.user.controller;
 
 import com.backandpet.domain.user.dto.UserResponse;
+import com.backandpet.domain.user.entity.Role;
+import com.backandpet.domain.user.entity.User;
 import com.backandpet.domain.user.repository.UserRepository;
 import com.backandpet.global.common.ApiResponse;
 import com.backandpet.global.exception.BusinessException;
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -38,7 +41,7 @@ public class AdminUserController {
         var paging = PageRequest.of(page, 20, Sort.by("id").ascending());
         var result = term.isEmpty() ? users.findAll(paging)
                 : users.findByLoginIdContainingIgnoreCaseOrNicknameContainingIgnoreCase(term, term, paging);
-        return ApiResponse.ok(new MemberPage(result.map(UserResponse::from).getContent(), result.hasNext()));
+        return ApiResponse.ok(new MemberPage(result.map(MemberSummary::from).getContent(), result.hasNext()));
     }
 
     @PatchMapping("/{userId}/nickname")
@@ -51,7 +54,15 @@ public class AdminUserController {
         return ApiResponse.ok(UserResponse.from(member));
     }
 
-    public record MemberPage(List<UserResponse> members, boolean hasNext) {}
+    // 회원 조회에 필요한 값만 화면에 보냅니다. 비밀번호나 연결 토큰은 포함하지 않아요.
+    public record MemberPage(List<MemberSummary> members, boolean hasNext) {}
+
+    public record MemberSummary(Long userId, String loginId, String nickname, Role role, LocalDateTime createdAt) {
+        static MemberSummary from(User member) {
+            return new MemberSummary(member.getId(), member.getLoginId(), member.getNickname(),
+                    member.getRole(), member.getCreatedAt());
+        }
+    }
 
     public record NicknameUpdate(
             @NotBlank(message = "닉네임을 입력해 주세요.")
